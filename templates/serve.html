@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Serve Patient</title>
+</head>
+<body>
+
+<h1>Serve Patient</h1>
+
+{% if patient %}
+
+<p><b>Token:</b> {{ patient.token_no }}</p>
+
+<p><b>Name:</b> {{ patient.name }}</p>
+
+<p><b>Category:</b> {{ patient.category }}</p>
+
+<form method="POST">
+
+<button type="submit">
+Mark As Served
+</button>
+
+</form>
+
+{% else %}
+
+<p>No Patients Waiting</p>
+
+{% endif %}
+
+<br>
+
+<a href="/">Home</a>
+
+</body>
+</html>

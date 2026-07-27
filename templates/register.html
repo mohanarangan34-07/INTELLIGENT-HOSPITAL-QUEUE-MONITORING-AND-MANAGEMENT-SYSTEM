@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="hero">
+        <h1>📝 Patient Registration</h1>
+        <p>Register New Patients into the Hospital Queue</p>
+    </header>
+
+    <nav class="navbar">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/doctor">Doctor Panel</a>
+        <a href="/queue_status">Queue Status</a>
+        <a href="/reports">Reports</a>
+    </nav>
+
+    <section class="welcome-section">
+
+        <h2>Patient Information Form</h2>
+
+        <p>
+            Enter patient details to generate a queue token
+            and register them into the hospital system.
+        </p>
+
+    </section>
+
+    <section style="width:80%;margin:auto;">
+
+        <div class="card">
+
+            <form method="POST">
+
+                <h2 style="text-align:center;margin-bottom:20px;">
+                    Patient Registration Form
+                </h2>
+
+                <label>Patient Name</label>
+                <input type="text"
+                       name="name"
+                       placeholder="Enter Patient Name"
+                       required>
+
+                <br><br>
+
+                <label>Age</label>
+                <input type="number"
+                       name="age"
+                       placeholder="Enter Age"
+                       required>
+
+                <br><br>
+
+                <label>Gender</label>
+
+                <select name="gender" required>
+
+                    <option value="">Select Gender</option>
+
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+
+                </select>
+
+                <br><br>
+
+                <label>Mobile Number</label>
+
+                <input type="text"
+                       name="mobile"
+                       placeholder="Enter Mobile Number"
+                       required>
+
+                <br><br>
+
+                <label>Address</label>
+
+                <textarea name="address"
+                          rows="3"
+                          placeholder="Enter Address"
+                          required></textarea>
+
+                <br><br>
+
+                <label>Symptoms</label>
+
+                <textarea name="symptoms"
+                          rows="4"
+                          placeholder="Enter Symptoms"
+                          required></textarea>
+
+                <br><br>
+
+                <label>Patient Category</label>
+
+                <select name="category" required>
+
+                    <option value="">Select Category</option>
+
+                    <option>Normal</option>
+                    <option>Emergency</option>
+                    <option>Senior Citizen</option>
+
+                </select>
+
+                <br><br>
+
+                <div style="text-align:center;">
+
+                    <button type="submit"
+                            class="btn"
+                            style="border:none;cursor:pointer;">
+
+                        Register Patient
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        <h3>Hospital Queue Management System</h3>
+
+        <p>Patient Registration Module</p>
+
+        <p>© 2026 All Rights Reserved</p>
+
+    </footer>
+
+</body>
+
+</html>

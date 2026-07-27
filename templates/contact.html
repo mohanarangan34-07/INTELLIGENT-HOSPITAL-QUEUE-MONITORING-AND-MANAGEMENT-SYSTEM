@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="hero">
+    <h1>📞 Contact Us</h1>
+    <p>Hospital Queue Management System Support</p>
+</header>
+
+<nav class="navbar">
+    <a href="/">Home</a>
+    <a href="/register">Register</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/doctor">Doctor Panel</a>
+    <a href="/reports">Reports</a>
+    <a href="/about">About</a>
+</nav>
+
+<section class="welcome-section">
+
+    <h2>Get In Touch</h2>
+
+    <p>
+        For assistance, feedback, or technical support,
+        please contact our hospital administration team.
+    </p>
+
+</section>
+
+<section style="width:90%;margin:auto;">
+
+    <div class="card">
+
+        <h2>🏥 Hospital Information</h2>
+
+        <p>
+            <strong>Hospital Name:</strong>
+            City General Hospital
+        </p>
+
+        <p>
+            <strong>Address:</strong>
+            Chennai, Tamil Nadu, India
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            +91 98765 43210
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            hospital@example.com
+        </p>
+
+        <p>
+            <strong>Working Hours:</strong>
+            Monday - Saturday (8:00 AM - 8:00 PM)
+        </p>
+
+    </div>
+
+    <br>
+
+    <div class="card">
+
+        <h2>📨 Send a Message</h2>
+
+        <form>
+
+            <label>Full Name</label>
+
+            <input type="text"
+                   placeholder="Enter Your Name"
+                   required>
+
+            <br><br>
+
+            <label>Email Address</label>
+
+            <input type="email"
+                   placeholder="Enter Your Email"
+                   required>
+
+            <br><br>
+
+            <label>Subject</label>
+
+            <input type="text"
+                   placeholder="Enter Subject"
+                   required>
+
+            <br><br>
+
+            <label>Message</label>
+
+            <textarea rows="5"
+                      placeholder="Enter Your Message"
+                      required></textarea>
+
+            <br><br>
+
+            <button type="submit"
+                    class="btn"
+                    style="border:none;cursor:pointer;">
+
+                Send Message
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<br><br>
+
+<footer>
+
+    <h3>Hospital Queue Management System</h3>
+
+    <p>Contact & Support Module</p>
+
+    <p>© 2026 All Rights Reserved</p>
+
+</footer>
+
+</body>
+
+</html>

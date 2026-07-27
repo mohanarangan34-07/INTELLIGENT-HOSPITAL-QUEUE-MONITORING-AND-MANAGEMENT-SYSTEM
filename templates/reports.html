@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="hero">
+    <h1>📈 Reports & Analytics</h1>
+    <p>Hospital Queue Management Statistics</p>
+</header>
+
+<nav class="navbar">
+    <a href="/">Home</a>
+    <a href="/register">Register</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/doctor">Doctor Panel</a>
+    <a href="/queue_status">Queue Status</a>
+</nav>
+
+<section class="welcome-section">
+
+    <h2>Hospital Performance Report</h2>
+
+    <p>
+        View patient statistics and queue management
+        performance in real time.
+    </p>
+
+</section>
+
+<section class="services">
+
+    <div class="card">
+        <h3>👥 Total Patients</h3>
+        <p style="font-size:40px;font-weight:bold;color:#1976d2;">
+            {{ data.total }}
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>⏳ Waiting Patients</h3>
+        <p style="font-size:40px;font-weight:bold;color:#ff9800;">
+            {{ data.waiting }}
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>✅ Completed</h3>
+        <p style="font-size:40px;font-weight:bold;color:green;">
+            {{ data.served }}
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>🚑 Emergency Cases</h3>
+        <p style="font-size:40px;font-weight:bold;color:red;">
+            {{ data.emergency }}
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>🧓 Senior Citizens</h3>
+        <p style="font-size:40px;font-weight:bold;color:#9c27b0;">
+            {{ data.senior }}
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>👨 Normal Patients</h3>
+        <p style="font-size:40px;font-weight:bold;color:#009688;">
+            {{ data.normal }}
+        </p>
+    </div>
+
+</section>
+
+<section style="width:90%;margin:auto;">
+
+    <div class="card">
+
+        <h2>📊 Summary Report</h2>
+
+        <br>
+
+        <table style="width:100%;border-collapse:collapse;">
+
+            <tr style="background:#1976d2;color:white;">
+                <th style="padding:15px;">Report Type</th>
+                <th>Count</th>
+            </tr>
+
+            <tr>
+                <td>Total Patients</td>
+                <td>{{ data.total }}</td>
+            </tr>
+
+            <tr>
+                <td>Waiting Patients</td>
+                <td>{{ data.waiting }}</td>
+            </tr>
+
+            <tr>
+                <td>Completed Patients</td>
+                <td>{{ data.served }}</td>
+            </tr>
+
+            <tr>
+                <td>Emergency Patients</td>
+                <td>{{ data.emergency }}</td>
+            </tr>
+
+            <tr>
+                <td>Senior Citizens</td>
+                <td>{{ data.senior }}</td>
+            </tr>
+
+            <tr>
+                <td>Normal Patients</td>
+                <td>{{ data.normal }}</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</section>
+
+<br><br>
+
+<footer>
+
+    <h3>Hospital Queue Management System</h3>
+
+    <p>Reports & Analytics Module</p>
+
+    <p>© 2026 All Rights Reserved</p>
+
+</footer>
+
+</body>
+
+</html>

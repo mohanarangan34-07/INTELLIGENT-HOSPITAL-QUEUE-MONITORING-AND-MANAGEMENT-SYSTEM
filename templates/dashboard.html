@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="hero">
+    <h1>🏥 Hospital Dashboard</h1>
+    <p>Real-Time Queue Management & Patient Monitoring</p>
+</header>
+
+<nav class="navbar">
+    <a href="/">Home</a>
+    <a href="/register">Register</a>
+    <a href="/doctor">Doctor Panel</a>
+    <a href="/queue_status">Queue Status</a>
+    <a href="/reports">Reports</a>
+</nav>
+
+<div class="container">
+
+    <div class="page-title">
+        <h2>📊 Dashboard Overview</h2>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card total">
+            <h3>Total Patients</h3>
+            <h1>{{ total }}</h1>
+            <p>Registered Patients</p>
+        </div>
+
+        <div class="stat-card waiting">
+            <h3>Waiting</h3>
+            <h1>{{ waiting }}</h1>
+            <p>In Queue</p>
+        </div>
+
+        <div class="stat-card served">
+            <h3>Completed</h3>
+            <h1>{{ served }}</h1>
+            <p>Consultations</p>
+        </div>
+
+        <div class="stat-card emergency">
+            <h3>Emergency</h3>
+            <h1>{{ emergency }}</h1>
+            <p>Priority Cases</p>
+        </div>
+
+        <div class="stat-card senior">
+            <h3>Senior Citizens</h3>
+            <h1>{{ senior }}</h1>
+            <p>Priority Queue</p>
+        </div>
+
+        <div class="stat-card normal">
+            <h3>Normal Patients</h3>
+            <h1>{{ normal }}</h1>
+            <p>Regular Queue</p>
+        </div>
+
+    </div>
+
+    <div class="patient-grid">
+
+        <div class="info-card">
+
+            <h2>🎯 Current Patient</h2>
+
+            {% if current %}
+
+            <p><strong>Token:</strong> {{ current.token_no }}</p>
+            <p><strong>Name:</strong> {{ current.name }}</p>
+            <p><strong>Category:</strong> {{ current.category }}</p>
+            <p><strong>Status:</strong> {{ current.status }}</p>
+
+            {% else %}
+
+            <p>No patient currently available.</p>
+
+            {% endif %}
+
+        </div>
+
+        <div class="info-card">
+
+            <h2>⏭️ Next Patient</h2>
+
+            {% if next_patient %}
+
+            <p><strong>Token:</strong> {{ next_patient.token_no }}</p>
+            <p><strong>Name:</strong> {{ next_patient.name }}</p>
+            <p><strong>Category:</strong> {{ next_patient.category }}</p>
+            <p><strong>Status:</strong> {{ next_patient.status }}</p>
+
+            {% else %}
+
+            <p>No next patient available.</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="table-card">
+
+        <h2>📋 Patient Queue Details</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Token</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for patient in queue %}
+
+                <tr>
+                    <td>{{ patient.token_no }}</td>
+                    <td>{{ patient.name }}</td>
+                    <td>{{ patient.age }}</td>
+                    <td>{{ patient.gender }}</td>
+                    <td>{{ patient.category }}</td>
+                    <td>{{ patient.status }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>Hospital Queue Management System © 2026</p>
+</footer>
+
+</body>
+
+</html>

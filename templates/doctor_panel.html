@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Panel</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="hero">
+        <h1>👨‍⚕️ Doctor Panel</h1>
+        <p>Manage Patient Queue & Consultations</p>
+    </header>
+
+    <nav class="navbar">
+        <a href="/">Home</a>
+        <a href="/register">Register</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/queue_status">Queue Status</a>
+        <a href="/reports">Reports</a>
+    </nav>
+
+    <section class="welcome-section">
+        <h2>Patient Queue Management</h2>
+        <p>
+            Call the next patient, complete consultations,
+            and manage waiting patients efficiently.
+        </p>
+    </section>
+
+    <section style="width:95%; margin:auto;">
+
+        <div class="card" style="text-align:center;">
+
+            <h2>📢 Queue Controls</h2>
+
+            <br>
+
+            <a href="/next_patient" class="btn">
+                Call Next Patient
+            </a>
+
+        </div>
+
+    </section>
+
+    <br>
+
+    <section style="width:95%; margin:auto;">
+
+        <div class="card">
+
+            <h2>📋 Waiting Patients</h2>
+
+            <table style="width:100%; border-collapse:collapse; margin-top:20px;">
+
+                <thead>
+
+                    <tr style="background:#1976d2; color:white;">
+
+                        <th style="padding:15px;">Token</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for patient in queue %}
+
+                    <tr style="border-bottom:1px solid #ddd;">
+
+                        <td style="padding:12px;">
+                            {{ patient.token_no }}
+                        </td>
+
+                        <td>
+                            {{ patient.name }}
+                        </td>
+
+                        <td>
+                            {{ patient.age }}
+                        </td>
+
+                        <td>
+                            {{ patient.gender }}
+                        </td>
+
+                        <td>
+                            {{ patient.category }}
+                        </td>
+
+                        <td>
+                            {{ patient.status }}
+                        </td>
+
+                        <td>
+
+                            <a href="/complete/{{ patient.id }}"
+                               class="btn"
+                               style="background:green;">
+                               Complete
+                            </a>
+
+                            <a href="/skip/{{ patient.id }}"
+                               class="btn"
+                               style="background:orange;">
+                               Skip
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        <h3>Hospital Queue Management System</h3>
+
+        <p>Doctor Consultation Module</p>
+
+        <p>© 2026 All Rights Reserved</p>
+
+    </footer>
+
+</body>
+
+</html>
